@@ -177,3 +177,66 @@ Content-Type: application/json
   "thermal_seconds": 420,
   "minimum_served": 2
 }
+
+###
+
+# 5. Cross-crew joint dispatch: each coverable building is assigned to exactly one crew.
+# Expected HTTP 200; repeating the same plan_id with the same payload returns the saved plan.
+# Buildings no crew can serve appear under omissions with the exclusion reason.
+POST {{base}}/v1/actions/rerank-joint-dispatch
+Content-Type: application/json
+
+{
+  "plan_id": "joint-morning",
+  "known_at": 1796680000,
+  "start_at": 1796680600,
+  "end_at": 1796682400,
+  "pickups": [
+    {
+      "code": "tray-hall",
+      "location": "kitchen",
+      "start_at": 1796680550,
+      "end_at": 1796681800
+    },
+    {
+      "code": "tray-tower",
+      "location": "kitchen",
+      "start_at": 1796680550,
+      "end_at": 1796681800
+    }
+  ],
+  "deliveries": [
+    {
+      "code": "hall-3f",
+      "location": "hall",
+      "start_at": 1796680750,
+      "end_at": 1796681100,
+      "pickup": "tray-hall",
+      "priority": 4,
+      "building": "hall"
+    },
+    {
+      "code": "tower-6a",
+      "location": "tower",
+      "start_at": 1796680800,
+      "end_at": 1796681400,
+      "pickup": "tray-tower",
+      "priority": 5,
+      "building": "tower"
+    }
+  ],
+  "thermal_seconds": 420
+}
+
+###
+
+# 6. Open the joint review, then approve it as a different operator.
+POST {{base}}/v1/actions/open-joint-review
+Content-Type: application/json
+
+{
+  "review": "joint-review",
+  "plan_id": "joint-morning",
+  "actor": "op-lin",
+  "at": 1796680008
+}

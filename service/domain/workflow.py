@@ -1,5 +1,5 @@
 """Bind the online feed, facts, planning and review operations."""
-from . import feeds, handoffs, operations, planning
+from . import feeds, handoffs, joint_dispatch, operations, planning
 from . import meal_routes as rules
 
 
@@ -8,6 +8,7 @@ def configure(db):
     operations.configure(db)
     planning.configure(db)
     handoffs.configure(db)
+    joint_dispatch.configure(db)
 
 
 def stage(db, data):
@@ -48,6 +49,7 @@ ACTIONS = {
     "facts-at": operations.by_subject,
     "feed-fact-changes": operations.changes,
     "compare-live-facts": operations.reconcile,
+    **joint_dispatch.ACTIONS,
     **rules.ACTIONS,
 }
 

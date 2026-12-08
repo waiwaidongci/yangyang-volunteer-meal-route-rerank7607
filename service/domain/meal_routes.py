@@ -123,10 +123,11 @@ def schedule(path, stops, delivery, matrix, base, first, last, thermal):
     return None  # A positive cycle would force an unlimited delay; the route is infeasible.
 
 
-def find_route(crew, request, start, end):
+def find_route(crew, request, start, end, matrix=None):
     stops = request["pickups"] | request["deliveries"]
     delivery = request["deliveries"]
-    matrix = distances(crew["edges"], {crew["base"], *(entry["location"] for entry in stops.values())})
+    if matrix is None:
+        matrix = distances(crew["edges"], {crew["base"], *(entry["location"] for entry in stops.values())})
     best = None
 
     def search(path, picked, delivered, trace):
@@ -163,7 +164,7 @@ def propose(rows, request, states, start, end, booked):
     for row in rows:
         change = states.get(row["id"])
         capacity = min(row["capacity"], change.state["capacity"]) if change else row["capacity"]
-        if capacity == 0 or change and not change.state["on_duty"]:
+        if capacity == 0 or (change and not change.state["on_duty"]):
             omitted[row["id"]] = "volunteer_unavailable"
             continue
         first, last = max(start, row["from_at"]), min(end, row["until_at"])

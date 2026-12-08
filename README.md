@@ -45,6 +45,7 @@ service/             业务服务包
     feeds.py           Compile source rows into immutable releases and activate them conditionally.
     handoffs.py        Turn one live recommendation into a reviewed handoff, booking its claim atomically.
     meal_routes.py     Schedule hot meal pickups and flats using shortest paths and real delivery windows.
+    joint_dispatch.py  Assign a batch of buildings across crews with workload-aware selection and one-shot approval.
     operations.py      Track source-independent live facts, including timestamped corrections and removals.
     planning.py        Save recommendations along with the evidence and usage claims each proposes.
     workflow.py        Bind the online feed, facts, planning and review operations.
